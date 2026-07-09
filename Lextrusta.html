@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lextrusta | Premium Legal News</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Color Palette & Variables --- */
+        :root {
+            --midnight-navy: #071426;
+            --royal-blue: #123458;
+            --luxury-gold: #C8A96A;
+            --ivory: #FAF7F2;
+            --white: #FFFFFF;
+            --dark-navy: #0F172A;
+            --light-gray: #E8E8E8;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --radius: 16px;
+        }
+
+        /* --- Global Reset & Typography --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--ivory);
+            color: var(--dark-navy);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(7, 20, 38, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--luxury-gold);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--luxury-gold);
+        }
+
+        .btn-gold {
+            background-color: var(--luxury-gold);
+            color: var(--midnight-navy);
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid var(--luxury-gold);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-gold:hover {
+            background-color: transparent;
+            color: var(--luxury-gold);
+            box-shadow: 0 4px 15px rgba(200, 169, 106, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--midnight-navy);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(7, 20, 38, 0.8), rgba(7, 20, 38, 0.95)), url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=2000&auto=format&fit=crop') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            position: relative;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 4.5rem;
+            max-width: 900px;
+            margin-bottom: 20px;
+            animation: fadeUp 1s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero h1 span {
+            color: var(--luxury-gold);
+            font-style: italic;
+        }
+
+        .hero p {
+            color: var(--light-gray);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 40px;
+            animation: fadeUp 1s ease forwards 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            animation: fadeUp 1s ease forwards 0.6s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* --- Floating Stats --- */
+        .stats-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 60px;
+            animation: fadeUp 1s ease forwards 0.9s;
+            opacity: 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(200, 169, 106, 0.2);
+            padding: 20px 30px;
+            border-radius: var(--radius);
+            color: var(--white);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--luxury-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--luxury-gold);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        /* --- Bento Grid Categories --- */
+        .section-padding {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--midnight-navy);
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bento-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 200px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(7, 20, 38, 0.05);
+            border-color: var(--luxury-gold);
+        }
+
+        .bento-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--luxury-gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .bento-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .bento-icon {
+            font-size: 1.5rem;
+            color: var(--royal-blue);
+            margin-bottom: 20px;
+            background: var(--ivory);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .bento-card h3 {
+            font-size: 1.3rem;
+            color: var(--midnight-navy);
+            margin-bottom: 10px;
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        /* --- Founding Partners (Glassmorphism) --- */
+        .partners-section {
+            background-color: var(--midnight-navy);
+            color: var(--white);
+        }
+
+        .partners-section .section-header h2 {
+            color: var(--white);
+        }
+
+        .partners-section .section-header p {
+            color: var(--light-gray);
+        }
+
+        .partners-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .partner-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            max-width: 350px;
+            transition: var(--transition);
+        }
+
+        .partner-card:hover {
+            border-color: rgba(200, 169, 106, 0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transform: translateY(-10px);
+        }
+
+        .partner-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 3px solid var(--luxury-gold);
+            padding: 5px;
+        }
+
+        .partner-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .partner-role {
+            color: var(--luxury-gold);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        /* --- Newsletter --- */
+        .newsletter-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--midnight-navy);
+            border-radius: 24px;
+            padding: 60px;
+            text-align: center;
+            border: 1px solid var(--luxury-gold);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-container h2 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .news-form {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin: 30px auto 0;
+        }
+
+        .news-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            color: var(--white);
+            font-family: var(--font-body);
+        }
+        
+        .news-form input:focus {
+            outline: none;
+            border-color: var(--luxury-gold);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #040A14;
+            color: var(--light-gray);
+            padding: 60px 5% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--luxury-gold);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .news-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="logo">Lextrusta <span>Trust The Law</span></a>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Publications</a></li>
+            <li><a href="#">Career</a></li>
+            <li><a href="#">Team</a></li>
+            <li><a href="#">About Us</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="btn-gold">Subscribe</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>India's Most Trusted<br><span>Legal Intelligence</span> Platform</h1>
+        <p>Trusted legal journalism, landmark judgments, opportunities, internships, research, and legal insights for tomorrow's lawyers.</p>
+        <div class="hero-btns">
+            <button class="btn-gold">Explore Articles</button>
+            <button class="btn-outline">Join Network</button>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Readers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Articles</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Contributors</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="section-padding">
+        <div class="section-header">
+            <h2>Areas of Expertise</h2>
+            <p>Comprehensive coverage across diverse legal domains.</p>
+        </div>
+        <div class="bento-grid">
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                <h3>Constitutional & Administrative Law</h3>
+                <i class="fa-solid fa-arrow-right" style="position:absolute; bottom:30px; right:30px; color:var(--luxury-gold); opacity:0; transition:var(--transition);"></i>
+            </div>
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fa-solid fa-building"></i></div>
+                <h3>Corporate & Commercial Law</h3>
+            </div>
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fa-solid fa-gavel"></i></div>
+                <h3>Criminal Law</h3>
+            </div>
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Cyber Law</h3>
+            </div>
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <h3>Intellectual Property</h3>
+            </div>
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fa-solid fa-handshake"></i></div>
+                <h3>Dispute Resolution & ADR</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding partners-section">
+        <div class="section-header">
+            <h2>Visionaries Behind Lextrusta</h2>
+            <p>Meet the founding minds shaping tomorrow's legal discourse.</p>
+        </div>
+        <div class="partners-grid">
+            <div class="partner-card">
+                <img src="rahil_aziz.jpg" alt="Rahil Aziz">
+                <h3>Rahil Aziz</h3>
+                <div class="partner-role">Co-Founder & Partner</div>
+                <p style="font-size:0.9rem; color:#ccc; margin-bottom: 20px;">Guiding structural legal frameworks and constitutional insights with a dedication to truth.</p>
+                <div>
+                    <a href="#" style="color:var(--luxury-gold); margin: 0 10px; font-size: 1.2rem;"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" style="color:var(--luxury-gold); margin: 0 10px; font-size: 1.2rem;"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="partner-card">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=400&auto=format&fit=crop" alt="Himanshu Bansal" class="partner-img">
+                <h3>Himanshu Bansal</h3>
+                <div class="partner-role">Co-Founder & Partner</div>
+                <p style="font-size:0.9rem; color:#ccc; margin-bottom: 20px;">Spearheading corporate compliance, commercial law, and bringing clarity to complex systems.</p>
+                <div>
+                    <a href="#" style="color:var(--luxury-gold); margin: 0 10px; font-size: 1.2rem;"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" style="color:var(--luxury-gold); margin: 0 10px; font-size: 1.2rem;"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="newsletter-container">
+            <h2>Stay Ahead of the Curve</h2>
+            <p>Subscribe to our elite briefing for the latest judgments, insights, and opportunities.</p>
+            <form class="news-form" onsubmit="event.preventDefault();">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn-gold">Subscribe</button>
+            </form>
+            <p style="font-size: 0.75rem; margin-top: 15px; opacity: 0.5;">We respect your privacy. Unsubscribe at any time.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 class="logo" style="margin-bottom: 20px;">Lextrusta <span>Trust The Law</span></h3>
+                <p style="font-size: 0.9rem; max-width: 250px;">India's most trusted legal news source, dedicated to bringing clarity, insight, and integrity to the legal profession.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#">Latest News</a></li>
+                    <li><a href="#">Publications</a></li>
+                    <li><a href="#">Career Opportunities</a></li>
+                    <li><a href="#">Editorial Team</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal Focus</h4>
+                <ul>
+                    <li><a href="#">Constitutional Law</a></li>
+                    <li><a href="#">Corporate Law</a></li>
+                    <li><a href="#">Criminal Defense</a></li>
+                    <li><a href="#">Intellectual Property</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Twitter / X</a></li>
+                    <li><a href="#">Submit an Article</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Lextrusta. All rights reserved. Designed for tomorrow's lawyers.
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
